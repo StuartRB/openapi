@@ -1,0 +1,91 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+
+  "paths": {
+    "/api/loss": {
+      "get": {
+        "tags": [
+          "loss-controller"
+        ],
+        "summary": "fetch a loss",
+        "operationId": "getAllLosses",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/loss"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "loss-controller"
+        ],
+        "summary": "create a loss",
+        "operationId": "addLoss",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/loss"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/loss"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "oAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "loss": {
+        "type": "object",
+        "properties": {
+          "lossId": {
+            "type": "string"
+          },
+          "lossDate": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "lossDate"
+        ]
+      }
+    }
+  }
+}
